@@ -71,6 +71,11 @@ td.type { white-space: nowrap; width: 92px; font-size: 11px; letter-spacing: .05
 .footer { border-top: 4px solid var(--ink); margin-top: 40px; padding: 18px 0 40px; font-size: 12px; color: var(--muted); }
 .badge { background: var(--red); color: #fff; padding: 1px 6px; font-size: 10px; font-weight: 700; }
 .navlinks { display: flex; gap: 18px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+.navlinks a { border-bottom: 1px solid transparent; padding-bottom: 2px; }
+.navlinks a:hover { color: var(--red); border-bottom-color: var(--red); }
+.navlinks .nav-cta { color: var(--red); font-weight: 600; }
+.navlinks .nav-cta:hover { border-bottom-color: var(--ink); }
+.muted { color: var(--muted); }
 @media (max-width: 820px) {
   .mastgrid .brand, .mastgrid .meta, .section-head .title, .section-head .desc,
   .grid2 > .left, .grid2 > .right { grid-column: 1 / span 12; text-align: left; }
@@ -89,7 +94,7 @@ td.type { white-space: nowrap; width: 92px; font-size: 11px; letter-spacing: .05
 <div class="meta">
   <div>SWISS STYLE · INTERNATIONAL TYPOGRAPHIC STYLE</div>
   <div>2026-12-08 · WorkBuddy / GitHub</div>
-  <div class="navlinks"><a href="index.html">索引</a><a href="mindmap.html">动态图谱 →</a></div>
+  <div class="navlinks"><a href="index.html">索引</a><a href="mindmap.html">动态图谱</a><a href="workbench.html" class="nav-cta">知识元工作台 →</a></div>
 </div>
 </div></div></header>
 <div class="wrap">
@@ -140,6 +145,7 @@ td.type { white-space: nowrap; width: 92px; font-size: 11px; letter-spacing: .05
       <h3>检索与图谱</h3>
       <p>索引页提供关键词与类型双路筛选（对应极光工作台的元数据精准检索思想）；动态图谱页以力导向散点呈现知识元与关系网络。</p>
       <p>关系类型：proposes 提出/阐释、cites 著录/引证、influences 影响、evolves_to 演变/转化、disseminates 传播、critiques 批评/回应、belongs_to 归属、applies 应用。</p>
+      <p><a href="workbench.html"><b>打开知识元工作台 →</b></a><br><span class="muted">深色工作台：散点式动态图谱、分层筛选、详情检查器、五阶段管线回放。</span></p>
       <p><a href="mindmap.html">打开可交互知识元思维导图 →</a></p>
     </div>
   </div>

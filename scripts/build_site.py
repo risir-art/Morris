@@ -46,7 +46,7 @@ MAST = """<header class="masthead"><div class="wrap"><div class="mastgrid">
 <div class="meta">
   <div>SWISS STYLE · INTERNATIONAL TYPOGRAPHIC STYLE</div>
   <div>2026-12-08 · WorkBuddy / GitHub</div>
-  <div class="navlinks"><a href="index.html">索引</a><a href="mindmap.html">动态图谱 →</a></div>
+  <div class="navlinks"><a href="index.html">索引</a><a href="mindmap.html">动态图谱</a><a href="workbench.html" class="nav-cta">知识元工作台 →</a></div>
 </div>
 </div></div></header>
 """
@@ -99,6 +99,7 @@ index_body = HEAD + MAST + f"""<div class="wrap">
       <h3>检索与图谱</h3>
       <p>索引页提供关键词与类型双路筛选（对应极光工作台的元数据精准检索思想）；动态图谱页以力导向散点呈现知识元与关系网络。</p>
       <p>关系类型：proposes 提出/阐释、cites 著录/引证、influences 影响、evolves_to 演变/转化、disseminates 传播、critiques 批评/回应、belongs_to 归属、applies 应用。</p>
+      <p><a href="workbench.html"><b>打开知识元工作台 →</b></a><br><span class="muted">深色工作台：散点式动态图谱、分层筛选、详情检查器、五阶段管线回放。</span></p>
       <p><a href="mindmap.html">打开可交互知识元思维导图 →</a></p>
     </div>
   </div>
