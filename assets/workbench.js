@@ -81,7 +81,8 @@ const S = {
   phaseIndex:0, lastPhase:-1, cam:{x:0,y:0,k:1},
   selected:new Set(), hovered:null, inspector:false,
   typeFilter:'', relFilter:'', scopeFilter:'all', query:'',
-  dockVisible:true, reduced:REDUCED, raf:0, frames:0
+  dockVisible:true, reduced:REDUCED, raf:0, frames:0,
+  drag:null, dragMoved:false, dragFrom:null, userCam:false
 };
 
 /* ---------- graph model ---------- */
@@ -117,7 +118,9 @@ function resize(){
   [base,signal].forEach(c=>{c.width=Math.round(W*DPR);c.height=Math.round(H*DPR);});
   [bctx,sctx].forEach(c=>{c.setTransform(DPR,0,0,DPR,0,0);});
 }
-new ResizeObserver(resize).observe(stage);resize();
+let fitTimer=0;
+new ResizeObserver(()=>{resize();clearTimeout(fitTimer);fitTimer=setTimeout(()=>{if(!S.userCam)fitView();},180);}).observe(stage);
+resize();
 
 /* ---------- visibility / filtering ---------- */
 function nodeVisible(n){
@@ -148,26 +151,47 @@ function buildNodes(){
     const meta=TYPE_META[n.type]||{color:'#8CDFFE',ink:'#04202B',zh:n.type,en:n.type.toUpperCase()};
     const el=document.createElement('div');
     el.className='node'+(n.deg<5?' compact':'');
+    el.tabIndex=0;
+    el.setAttribute('role','button');
+    el.setAttribute('aria-label',`${n.label}，${meta.zh}，${n.deg} 条关系，${srcCount(n.data)} 条来源`);
     el.style.setProperty('--node-color',meta.color);
     el.style.setProperty('--node-edge',meta.color+'88');
     el.style.setProperty('--node-ink',meta.ink);
     el.innerHTML=`<div class="node-header"><span class="node-badge">${esc(n.id.toUpperCase())}</span>${esc(meta.zh)}</div><div class="node-title">${esc(n.label)}</div>`;
-    el.addEventListener('pointerdown',ev=>{ev.stopPropagation();S.drag=n;n.vx=0;n.vy=0;alpha=Math.max(alpha,.4);el.setPointerCapture(ev.pointerId);});
+    el.addEventListener('pointerdown',ev=>{ev.stopPropagation();S.drag=n;S.dragMoved=false;S.dragFrom={x:ev.clientX,y:ev.clientY};n.vx=0;n.vy=0;alpha=Math.max(alpha,.4);el.setPointerCapture(ev.pointerId);});
     el.addEventListener('pointerenter',()=>{S.hovered=n;alpha=Math.max(alpha,.3);showTooltip(n);});
     el.addEventListener('pointerleave',()=>{S.hovered=null;$('#tooltip').hidden=true;});
-    el.addEventListener('click',ev=>{ev.stopPropagation();toggleSelect(n,ev.shiftKey);});
+    el.addEventListener('click',ev=>{ev.stopPropagation();if(S.dragMoved)return;toggleSelect(n,ev.shiftKey);});
     el.addEventListener('dblclick',ev=>{ev.stopPropagation();locateNode(n.id,true);});
+    el.addEventListener('focus',()=>{S.hovered=n;showTooltip(n);});
+    el.addEventListener('blur',()=>{if(S.hovered===n)S.hovered=null;$('#tooltip').hidden=true;});
+    el.addEventListener('keydown',ev=>{
+      if(ev.key==='Enter'||ev.code==='Space'){ev.preventDefault();ev.stopPropagation();locateNode(n.id,true);}
+    });
     n.el=el;world.appendChild(el);
   });
 }
 function showTooltip(n){
   const tip=$('#tooltip');
   tip.innerHTML=`<b>${esc(n.label)}</b> · ${esc(TYPE_META[n.type]?.zh||n.type)}<br><span class="muted">${esc(SCOPE_META[n.scope]?.zh||n.scope)} · ${n.deg} 条关系 · ${srcCount(n.data)} 条来源</span>`;
-  const p={x:lastPointer.x,y:lastPointer.y};
-  tip.style.left=clamp(p.x+14,8,W-310)+'px';tip.style.top=clamp(p.y+14,8,H-90)+'px';tip.hidden=false;
+  const p=toScreen(n);
+  tip.style.left=clamp(p.x+18,8,Math.max(8,W-310))+'px';tip.style.top=clamp(p.y+16,8,Math.max(8,H-90))+'px';tip.hidden=false;
 }
 
 /* ---------- physics ---------- */
+const nodeHalf=n=>({w:Math.min(132,n.label.length*11+16)/2,h:(n.deg<5?11:20)});
+function separate(a,b){
+  const A=nodeHalf(a),B=nodeHalf(b);
+  const dx=b.x-a.x,dy=b.y-a.y;
+  const ox=A.w+B.w-Math.abs(dx),oy=A.h+B.h-Math.abs(dy);
+  if(ox<=0||oy<=0)return;
+  const s=.22;
+  if(ox/A.w<oy/A.h){
+    const m=(dx<0?-1:1)*ox*s*.5;a.x-=m;b.x+=m;
+  }else{
+    const m=(dy<0?-1:1)*oy*s*.5;a.y-=m;b.y+=m;
+  }
+}
 function physics(){
   if(S.reduced) return;
   alpha=Math.max(.004,alpha*.989);
@@ -175,23 +199,32 @@ function physics(){
   for(let i=0;i<vis.length;i++) for(let j=i+1;j<vis.length;j++){
     const a=vis[i],b=vis[j];
     let dx=b.x-a.x,dy=b.y-a.y,d2=dx*dx+dy*dy+1;
-    if(d2>160000) continue;
-    const f=3600/d2*alpha,d=Math.sqrt(d2);dx/=d;dy/=d;
+    if(d2>360000) continue;
+    const d=Math.sqrt(d2);
+    const f=(7600/d2)*alpha;
+    dx/=d;dy/=d;
     a.vx-=dx*f;a.vy-=dy*f;b.vx+=dx*f;b.vy+=dy*f;
+    separate(a,b);
   }
   links.forEach(l=>{
     if(!linkVisible(l)) return;
     const dx=l.t.x-l.s.x,dy=l.t.y-l.s.y,d=Math.sqrt(dx*dx+dy*dy)+.001;
-    const f=(d-128)*.0045*alpha,ux=dx/d,uy=dy/d;
+    const rest=168+Math.min(56,(l.s.deg+l.t.deg)*2);
+    const f=(d-rest)*.0042*alpha,ux=dx/d,uy=dy/d;
     l.s.vx+=ux*f;l.s.vy+=uy*f;l.t.vx-=ux*f;l.t.vy-=uy*f;
   });
-  const visLinks=links.filter(linkVisible);
   vis.forEach(n=>{
     n.vx+=(W/2-n.x)*.00016*alpha;n.vy+=(H/2-n.y)*.00016*alpha;
     if(S.drag===n){n.vx=0;n.vy=0;return;}
     n.vx*=.82;n.vy*=.82;n.x+=n.vx;n.y+=n.vy;
     n.x=clamp(n.x,30,Math.max(30,W-30));n.y=clamp(n.y,30,Math.max(30,H-30));
   });
+}
+
+function presettle(steps=140){
+  const keep=S.time;S.time=0;
+  for(let i=0;i<steps;i++){alpha=.92;physics();}
+  alpha=.5;S.time=keep;
 }
 
 /* ---------- render ---------- */
@@ -205,9 +238,10 @@ function computeNeighbors(){
 }
 function render(){
   S.frames++;
-  physics();computeNeighbors();
+  const live=S.view==='graph'&&!document.hidden;
+  if(live)physics();
+  computeNeighbors();
   const focus=focusIds(S.time), active=S.time>0;
-  world.style.transform=`translate(${S.cam.x}px,${S.cam.y}px) scale(${S.cam.k})`;
   bctx.clearRect(0,0,W,H);sctx.clearRect(0,0,W,H);
   links.forEach(l=>{
     if(!linkVisible(l))return;
@@ -216,8 +250,8 @@ function render(){
     const inFocus=!active||!focus||focus.has(l.s.id)||focus.has(l.t.id);
     bctx.beginPath();bctx.moveTo(a.x,a.y);bctx.lineTo(b.x,b.y);
     bctx.strokeStyle=(REL_META[l.type]?.color||'#8CDFFE');
-    bctx.globalAlpha=inFocus?(near?.62:.15):.05;
-    bctx.lineWidth=near?1.6:.8;bctx.stroke();
+    bctx.globalAlpha=inFocus?(near?.7:.24):.06;
+    bctx.lineWidth=near?1.7:.9;bctx.stroke();
     if(near&&inFocus){
       sctx.beginPath();sctx.moveTo(a.x,a.y);
       const mx=(a.x+b.x)/2+(b.y-a.y)*.08,my=(a.y+b.y)/2-(b.x-a.x)*.08;
@@ -238,6 +272,7 @@ function render(){
     n.el.classList.toggle('dim',!inFocus);
     const near=neighbors.has(n.id)||S.selected.has(n.id)||S.hovered===n;
     n.el.classList.toggle('selected',S.selected.has(n.id));
+    n.el.classList.toggle('faded',S.selected.size>0&&!near);
     n.el.style.zIndex=near?'6':(inFocus?'4':'2');
   });
   S.raf=requestAnimationFrame(render);
@@ -253,6 +288,7 @@ function fitView(){
   $('#zoomLabel').textContent=Math.round(k*100)+'%';
 }
 function zoomBy(f,cx=W/2,cy=H/2){
+  S.userCam=true;
   const nk=clamp(S.cam.k*f,.22,3);
   S.cam.x=cx-(cx-S.cam.x)*(nk/S.cam.k);S.cam.y=cy-(cy-S.cam.y)*(nk/S.cam.k);
   S.cam.k=nk;$('#zoomLabel').textContent=Math.round(nk*100)+'%';
@@ -261,7 +297,7 @@ function locateNode(id,focus=false){
   const n=nodeMap.get(id);if(!n)return;
   if(S.typeFilter&&S.typeFilter!==n.type)setTypeFilter('');
   if(S.scopeFilter!=='all'&&S.scopeFilter!==n.scope)setScopeFilter('all');
-  S.cam.x=W/2-n.x*S.cam.k;S.cam.y=H/2-n.y*S.cam.k;
+  S.userCam=true;S.cam.x=W/2-n.x*S.cam.k;S.cam.y=H/2-n.y*S.cam.k;
   if(focus){selectOnly(n);openInspector();}
   alpha=Math.max(alpha,.3);
 }
@@ -343,10 +379,22 @@ function buildSidebars(){
     `<div style="font:9px var(--mono);letter-spacing:1.5px;color:var(--cyan);margin:12px 0 8px">SCOPES / 范围</div>`+
     Object.entries(SCOPE_META).map(([k,v])=>`<div class="legend-item"><i style="--c:${v.color}"></i><span>${esc(v.zh)}</span></div>`).join('')+
     `<p>颜色标识类型；高亮曲线标识当前选中或悬停节点的关系路径。节点大小为关系度。</p>`;
+  const picker=$('#scopePicker');
+  Array.from(picker.options).forEach(o=>{
+    if(o.value==='all')return;
+    const n=ELEMENTS.filter(e=>e.scope===o.value).length;
+    o.textContent=`${SCOPE_META[o.value]?.zh||o.value} · ${n}`;
+  });
 }
 function updateMetrics(){
   const vn=nodes.filter(nodeVisible).length,ln=links.filter(linkVisible).length;
   $('#graphMetrics').innerHTML=`<span>知识元 <b>${vn}</b> / ${nodes.length}</span><i class="metric-divider"></i><span>关系 <b>${ln}</b> / ${links.length}</span><i class="metric-divider"></i><span>来源 <b>${SOURCES.length}</b></span><i class="metric-divider"></i><span class="run-id">${esc(S.runId)}</span>`;
+  renderDockStats();
+}
+function renderDockStats(){
+  const vn=nodes.filter(nodeVisible).length,ln=links.filter(linkVisible).length;
+  const el=$('#statsBody');if(!el)return;
+  el.innerHTML=`<div class="stat-grid"><div class="stat-cell"><b>${vn}</b><span>可见知识元 / VISIBLE KU</span></div><div class="stat-cell"><b>${ln}</b><span>可见关系 / LINKS</span></div><div class="stat-cell"><b>${Object.keys(SUMMARY.elements_by_type).length}</b><span>类型 / TYPES</span></div><div class="stat-cell"><b>${Object.keys(SUMMARY.relations_by_type).length}</b><span>谓词 / PREDICATES</span></div></div>`;
 }
 function renderDock(){
   const phase=PHASES[S.phaseIndex];
@@ -364,8 +412,7 @@ function renderDock(){
     const rm=REL_META[k]||{};
     return `<div class="rel-type-row"><span class="label">${esc(rm.zh||k)}</span><span class="bar" style="--c:${rm.color||'#497cff'};width:${Math.round(v/max*110)}px"></span><span class="num">${v}</span></div>`;
   }).join('');
-  const vn=nodes.filter(nodeVisible).length,ln=links.filter(linkVisible).length;
-  $('#statsBody').innerHTML=`<div class="stat-grid"><div class="stat-cell"><b>${vn}</b><span>可见知识元 / VISIBLE KU</span></div><div class="stat-cell"><b>${ln}</b><span>可见关系 / LINKS</span></div><div class="stat-cell"><b>${SUMMARY.elements_by_type?Object.keys(SUMMARY.elements_by_type).length:7}</b><span>类型 / TYPES</span></div><div class="stat-cell"><b>${Object.keys(SUMMARY.relations_by_type).length}</b><span>谓词 / PREDICATES</span></div></div>`;
+  renderDockStats();
 }
 
 /* ---------- playback ---------- */
@@ -380,15 +427,17 @@ function setPhaseUI(){
 }
 function seek(t){
   S.time=clamp(t,0,DURATION);
+  const i=phaseAt(S.time);S.phaseIndex=i;
   $('#timeline').value=S.time;
   $('#timeline').style.background=`linear-gradient(to right,#35d9ff ${S.time/DURATION*100}%,#253d54 ${S.time/DURATION*100}%)`;
   $('#timeLabel').innerHTML=`${S.time.toFixed(1)} <span>/ ${DURATION.toFixed(1)}s</span>`;
-  $('#timeline').setAttribute('aria-valuetext',`${S.time.toFixed(1)}秒，${PHASES[S.phaseIndex]?.zh||''}`);
+  $('#timeline').setAttribute('aria-valuetext',`${S.time.toFixed(1)}秒，${PHASES[i]?.zh||''}`);
   setPhaseUI();
 }
 function togglePlay(){
   if(S.playing){S.playing=false;logState();return;}
   if(S.time>=DURATION)seek(0);
+  S.selected.clear();updateSelectionInfo();closeInspector();
   S.playing=true;S.lastPhase=-1;logState();
 }
 function replay(){S.playing=false;seek(0);S.playing=true;S.lastPhase=-1;logState();}
@@ -403,8 +452,19 @@ function renderTicks(){
 }
 
 /* ---------- views ---------- */
+const VIEW_META={
+  graph:{num:'01 /',title:'知识元图谱工作台',sub:'KNOWLEDGE ELEMENT WORKBENCH',desc:'查看知识元、关系与证据来源，沿管线回放结构涌现'},
+  elements:{num:'02 /',title:'知识元索引',sub:'KNOWLEDGE ELEMENTS',desc:`按类型检索 ${ELEMENTS.length} 条知识元，核对定义、核验记录与来源编号`},
+  sources:{num:'03 /',title:'来源登记',sub:'SOURCES REGISTER',desc:`${SOURCES.length} 条来源的类型、作者年份与可回溯链接`},
+  about:{num:'04 /',title:'系统说明',sub:'SYSTEM NOTES',desc:'知识分层、证据纪律与本地协作方式'}
+};
 function setView(v){
   S.view=v;
+  const vm=VIEW_META[v]||VIEW_META.graph;
+  $('.section-number').textContent=vm.num;
+  $('#pageTitle').textContent=vm.title;
+  $('#pageSubtitle').textContent=vm.sub;
+  $('#pageDescription').textContent=vm.desc;
   $$('.main-nav a').forEach(a=>a.setAttribute('aria-current',a.dataset.view===v?'page':'false'));
   const graph=v==='graph';
   $('#graphPage').hidden=!graph;$('#elementsPage').hidden=v!=='elements';
@@ -416,25 +476,27 @@ function setView(v){
 }
 function renderElementsPage(){
   const q=($('#elementSearch')?.value||'').toLowerCase();
-  const list=ELEMENTS.filter(e=>(e.label+e.id+(e.definition||'')).toLowerCase().includes(q));
+  const tf=$('#elementType')?.value||'';
+  const list=ELEMENTS.filter(e=>(e.label+e.id+(e.definition||'')).toLowerCase().includes(q)&&(!tf||e.type===tf));
   $('#elementsPage').innerHTML=`
-    <div class="data-toolbar"><div class="data-kicker">KNOWLEDGE ELEMENTS / 知识元索引</div><div class="data-search"><input id="elementSearch" type="search" placeholder="检索知识元 / 定义 / ID" value="${esc(q)}"><select id="elementType"><option value="">全部类型</option>${Object.entries(TYPE_META).map(([k,v])=>`<option value="${k}" ${$('#elementType')?.value===k?'selected':''}>${esc(v.zh)}</option>`).join('')}</select></div></div>
+    <div class="data-toolbar"><div class="data-kicker">KNOWLEDGE ELEMENTS / 知识元索引</div><div class="data-search"><input id="elementSearch" type="search" placeholder="检索知识元 / 定义 / ID" value="${esc($('#elementSearch')?.value||'')}"><select id="elementType" aria-label="按类型筛选"><option value="">全部类型</option>${Object.entries(TYPE_META).map(([k,v])=>`<option value="${k}" ${tf===k?'selected':''}>${esc(v.zh)}（${ELEMENTS.filter(e=>e.type===k).length}）</option>`).join('')}</select></div></div>
     <div class="summary-strip"><div class="summary-item"><span>知识元</span><b>${ELEMENTS.length}</b></div><div class="summary-item"><span>关系</span><b>${RELATIONS.length}</b></div><div class="summary-item"><span>来源</span><b>${SOURCES.length}</b></div></div>
-    <div class="table-wrap"><table class="data-table"><thead><tr><th>ID</th><th>知识元</th><th>类型</th><th>定义与著录</th><th>来源</th><th>操作</th></tr></thead><tbody>${list.map(e=>{
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>ID</th><th>知识元</th><th>类型</th><th>定义与著录</th><th>来源</th><th>操作</th></tr></thead><tbody>${list.length?list.map(e=>{
       const tm=TYPE_META[e.type]||{};
       return `<tr><td class="technical">${esc(e.id)}</td><td><b>${esc(e.label)}</b></td><td><span class="category-chip" style="color:${tm.color}">${esc(tm.zh||e.type)}</span></td><td style="white-space:normal;max-width:520px">${esc(e.definition||'')}<small>核验：${esc(e.verification||'未记录')}</small></td><td class="technical">${esc((e.source_ids||[]).join(' · '))}</td><td><button class="table-action" data-locate="${esc(e.id)}">定位 →</button></td></tr>`;
-    }).join('')}</tbody></table></div>`;
+    }).join(''):`<tr><td colspan="6"><div class="empty-state">没有匹配的知识元${tf?`（类型：${esc(TYPE_META[tf]?.zh||tf)}）`:''}。</div></td></tr>`}</tbody></table></div>`;
   $('#elementSearch').oninput=()=>{const v=$('#elementSearch').value;renderElementsPage();$('#elementSearch').focus();$('#elementSearch').setSelectionRange(v.length,v.length);};
   $('#elementType').onchange=()=>renderElementsPage();
   $('#elementsPage').querySelectorAll('[data-locate]').forEach(b=>b.onclick=()=>{setView('graph');requestAnimationFrame(()=>locateNode(b.dataset.locate,true));});
 }
 function renderSourcesPage(){
-  const q=($('#sourceSearch')?.value||'').toLowerCase();
+  const raw=$('#sourceSearch')?.value||'';
+  const q=raw.toLowerCase();
   const list=SOURCES.filter(s=>(s.title+s.id+(s.author||'')).toLowerCase().includes(q));
   $('#sourcesPage').innerHTML=`
-    <div class="data-toolbar"><div class="data-kicker">SOURCES / 来源登记</div><div class="data-search"><input id="sourceSearch" type="search" placeholder="检索来源 / 作者 / ID" value="${esc(q)}"></div></div>
+    <div class="data-toolbar"><div class="data-kicker">SOURCES / 来源登记</div><div class="data-search"><input id="sourceSearch" type="search" placeholder="检索来源 / 作者 / ID" value="${esc(raw)}"></div></div>
     <div class="summary-strip"><div class="summary-item"><span>来源合计</span><b>${SOURCES.length}</b></div><div class="summary-item"><span>论文</span><b>${SUMMARY.sources_by_type.paper||0}</b></div><div class="summary-item"><span>章节</span><b>${SUMMARY.sources_by_type.chapter||0}</b></div></div>
-    <div class="table-wrap"><table class="data-table"><thead><tr><th>ID</th><th>题名</th><th>类型</th><th>作者 / 年份</th><th>链接</th><th>备注</th></tr></thead><tbody>${list.map(s=>`<tr><td class="technical">${esc(s.id)}</td><td><b>${esc(s.title)}</b></td><td><span class="category-chip">${esc(s.type)}</span></td><td>${esc(s.author||'待补充')}<small>${esc(s.year||'年份待补')}</small></td><td>${(s.library_url||s.url)?`<a class="table-action" href="${esc(s.library_url||s.url)}" target="_blank" rel="noopener">打开 ↗</a>`:'—'}</td><td style="white-space:normal;max-width:400px">${esc(s.note||'')}</td></tr>`).join('')}</tbody></table></div>`;
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>ID</th><th>题名</th><th>类型</th><th>作者 / 年份</th><th>链接</th><th>备注</th></tr></thead><tbody>${list.length?list.map(s=>`<tr><td class="technical">${esc(s.id)}</td><td><b>${esc(s.title)}</b></td><td><span class="category-chip">${esc(s.type)}</span></td><td>${esc(s.author||'待补充')}<small>${esc(s.year||'年份待补')}</small></td><td>${(s.library_url||s.url)?`<a class="table-action" href="${esc(s.library_url||s.url)}" target="_blank" rel="noopener">打开 ↗</a>`:'—'}</td><td style="white-space:normal;max-width:400px">${esc(s.note||'')}</td></tr>`).join(''):'<tr><td colspan="6"><div class="empty-state">没有匹配的来源。</div></td></tr>'}</tbody></table></div>`;
   $('#sourceSearch').oninput=()=>{const v=$('#sourceSearch').value;renderSourcesPage();$('#sourceSearch').focus();$('#sourceSearch').setSelectionRange(v.length,v.length);};
 }
 function renderAboutPage(){
@@ -504,8 +566,11 @@ let panning=null,boxSel=null;
 stage.addEventListener('pointermove',ev=>{
   const r=stage.getBoundingClientRect();
   lastPointer.x=ev.clientX-r.left;lastPointer.y=ev.clientY-r.top;
-  if(S.drag){const p=fromScreen(lastPointer.x,lastPointer.y);S.drag.x=p.x;S.drag.y=p.y;alpha=Math.max(alpha,.35);}
-  else if(panning){S.cam.x=panning.cx+(lastPointer.x-panning.px);S.cam.y=panning.cy+(lastPointer.y-panning.py);stage.classList.add('is-dragging');}
+  if(S.drag){
+    if(S.dragFrom&&Math.hypot(ev.clientX-S.dragFrom.x,ev.clientY-S.dragFrom.y)>4)S.dragMoved=true;
+    const p=fromScreen(lastPointer.x,lastPointer.y);S.drag.x=p.x;S.drag.y=p.y;alpha=Math.max(alpha,.35);
+  }
+  else if(panning){S.userCam=true;S.cam.x=panning.cx+(lastPointer.x-panning.px);S.cam.y=panning.cy+(lastPointer.y-panning.py);stage.classList.add('is-dragging');}
   else if(boxSel){
     const x=Math.min(boxSel.x0,lastPointer.x),y=Math.min(boxSel.y0,lastPointer.y);
     const w=Math.abs(lastPointer.x-boxSel.x0),h=Math.abs(lastPointer.y-boxSel.y0);
@@ -527,7 +592,7 @@ window.addEventListener('pointerup',()=>{
     updateSelectionInfo();if(S.selected.size)openInspector();
     $('#selectionRect').hidden=true;stage.classList.remove('is-selecting');boxSel=null;
   }
-  S.drag=null;panning=null;stage.classList.remove('is-dragging');
+  S.drag=null;S.dragFrom=null;panning=null;stage.classList.remove('is-dragging');
 });
 stage.addEventListener('wheel',ev=>{
   ev.preventDefault();const r=stage.getBoundingClientRect();
@@ -539,12 +604,12 @@ $('#playButton').onclick=togglePlay;$('#replayButton').onclick=replay;
 $('#timeline').addEventListener('input',e=>{S.playing=false;seek(Number(e.target.value));logState();});
 $('#speedSelect').onchange=e=>S.speed=Number(e.target.value);
 $('#zoomIn').onclick=()=>zoomBy(1.16);$('#zoomOut').onclick=()=>zoomBy(.86);
-$('#zoomLabel').onclick=()=>{S.cam={x:0,y:0,k:1};$('#zoomLabel').textContent='100%';};
+$('#zoomLabel').onclick=fitView;
 $('#fitAll').onclick=fitView;$('#fitButton').onclick=()=>{fitView();$('#moreMenu').hidden=true;};
 $('#focusSelected').onclick=()=>{const id=[...S.selected][0];if(id)locateNode(id,true);else toast('请先选择节点');};
 $('#selectionInfo').onclick=openInspector;
 $('#scopePicker').onchange=e=>setScopeFilter(e.target.value);
-$('#dockToggle').onclick=()=>{S.dockVisible=!S.dockVisible;$('#graphPage').classList.toggle('dock-hidden',!S.dockVisible);$('#dockToggle').setAttribute('aria-expanded',String(S.dockVisible));requestAnimationFrame(resize);};
+$('#dockToggle').onclick=()=>{S.dockVisible=!S.dockVisible;$('#graphPage').classList.toggle('dock-hidden',!S.dockVisible);$('#dockToggle').setAttribute('aria-expanded',String(S.dockVisible));requestAnimationFrame(()=>{resize();fitView();});};
 $('#toggleDock').onclick=()=>{$('#dockToggle').onclick();$('#moreMenu').hidden=true;};
 $('#moreButton').onclick=()=>{const m=$('#moreMenu');m.hidden=!m.hidden;$('#moreButton').setAttribute('aria-expanded',String(!m.hidden));};
 $('#exportButton').onclick=()=>{exportView();$('#moreMenu').hidden=true;};
@@ -567,7 +632,8 @@ document.addEventListener('keydown',ev=>{
   const typing=/input|textarea|select/i.test(document.activeElement?.tagName||'');
   if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='k'){ev.preventDefault();openSearch();return;}
   if(ev.key==='Escape'){closeInspector();$('#moreMenu').hidden=true;$('#legendPanel').hidden=true;return;}
-  if(typing)return;
+  if(typing||document.activeElement?.classList.contains('node'))return;
+  if(S.view!=='graph')return;
   if(ev.code==='Space'){ev.preventDefault();togglePlay();}
   else if(ev.key.toLowerCase()==='f'){fitView();}
   else if(ev.key==='Enter'&&S.selected.size){locateNode([...S.selected][0],true);}
@@ -586,7 +652,7 @@ function clock(ts){
 
 /* ---------- init ---------- */
 buildNodes();buildSidebars();renderTicks();updateMetrics();renderDock();seek(0);logState();renderInspector();updateSelectionInfo();
-requestAnimationFrame(()=>{resize();scatter();fitView();});
-setTimeout(()=>{alpha=Math.max(alpha,.5);fitView();},1200);
+requestAnimationFrame(()=>{resize();scatter();presettle();fitView();});
+[400,1100,2000,3200].forEach(ms=>setTimeout(()=>{if(!S.userCam)fitView();},ms));
 requestAnimationFrame(clock);render();
 })();
