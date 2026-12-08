@@ -1,6 +1,6 @@
 # Morris · 设计史论公开知识库
 
-一个以「威廉·莫里斯与工艺美术运动」为主题的公开知识库。论文以 Markdown 形式保存，图像单独存放；同时提供 Swiss Style 索引页与可交互的散点式知识元动态图谱。
+一个以「威廉·莫里斯与工艺美术运动」为主题的公开知识库。论文以 Markdown 形式保存，图像单独存放；同时提供 Swiss Style 索引页、可交互的散点式知识元动态图谱，以及带分层筛选、详情检查器与管线回放的深色知识元工作台。
 
 ## 仓库内容
 
@@ -8,8 +8,11 @@
 - `images/`：2 张 Europeana 馆藏图像（原始 JPEG）。
 - `index.html`：Swiss Style 知识元索引页，支持关键词、类型、范围筛选。
 - `mindmap.html`：纯前端散点式力导向知识元图谱，可拖拽、缩放、平移、悬停高亮、点击查看详情。
+- `workbench.html`：深色知识元工作台（单文件、零外部依赖）。散点式动态图谱 + 分层筛选 + 详情检查器 + 监控面板 + 五阶段管线回放；可直接双击以 `file://` 打开。
+- `assets/workbench.*`：工作台的样式、交互脚本与页面模板（源文件，改动后需重新构建）。
 - `data/`：54 条来源、85 条知识元、126 条关系，含来源与知识元范围标签。
-- `scripts/`：数据生成、页面构建与校验脚本。
+- `scripts/`：数据生成、页面构建与校验脚本，含 `build_workbench.py`。
+- `CLAUDE.md`：VS Code 中 Claude / Claude Code 的协作约定与构建顺序。
 - `docs/figures/`：索引页、动态图谱与统计图表截图。
 
 ## 规模与边界
@@ -28,10 +31,18 @@
 ## 核验
 
 ```bash
-python3 scripts/validate.py
+python3 scripts/validate.py          # 数据校验
+node --check assets/workbench.js     # 工作台脚本语法
+python3 scripts/build_workbench.py   # 重建 workbench.html
+python3 scripts/build_site.py        # 重建 index.html / mindmap.html
 ```
 
-输出：`VALIDATION_OK 来源可回溯 / 关系无悬挂 / 统计口径一致`。
+校验输出：`VALIDATION_OK 来源可回溯 / 关系无悬挂 / 统计口径一致`。
+
+## 协作
+
+- **GitHub Desktop**：克隆后提交并同步；`workbench.html` 已纳入版本控制，同步后双击即可打开。
+- **VS Code + Claude**：在本仓库目录打开对话，Claude 会读取 `CLAUDE.md`，按约定修改 `assets/` 源文件并重新构建、校验。
 
 ## 说明
 

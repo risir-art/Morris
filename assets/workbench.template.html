@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#030D19">
+  <meta name="description" content="MORRIS 知识元工作台 · 可交互的散点式知识元动态图谱">
+  <title>MORRIS · 知识元工作台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23071423'/%3E%3Cpath d='M6 24V8h4l6 9 6-9h4v16' stroke='%2335d9ff' stroke-width='2' fill='none'/%3E%3Ccircle cx='16' cy='17' r='3' fill='%2332e3bc'/%3E%3C/svg%3E">
+  <style>
+/*__CSS__*/
+  </style>
+</head>
+<body>
+<div id="app" class="app-shell">
+  <header class="app-header">
+    <a class="brand" href="#graph" aria-label="MORRIS 知识元工作台"><svg class="brand-icon" width="26" height="28" viewBox="0 0 26 28" fill="none" aria-hidden="true"><path d="M3 23V5h3.5L13 14l6.5-9H23v18" stroke="currentColor" stroke-width="1.6"/><circle cx="13" cy="14" r="2.5" fill="currentColor"/></svg><span>MORRIS</span><span class="brand-cn">知识元工作台</span></a>
+    <nav id="mainNav" class="main-nav" aria-label="主导航">
+      <a href="#graph" data-view="graph" aria-current="page"><span>动态图谱</span><small>GRAPH</small></a>
+      <a href="#elements" data-view="elements"><span>知识元</span><small>ELEMENTS</small></a>
+      <a href="#sources" data-view="sources"><span>来源</span><small>SOURCES</small></a>
+      <a href="#about" data-view="about"><span>系统</span><small>SYSTEM</small></a>
+    </nav>
+    <div class="header-tools">
+      <button id="searchOpen" class="search-trigger" aria-label="搜索知识元、关系或来源"><span data-icon="search"></span><span class="search-hint">快速定位</span><kbd>⌘ K</kbd></button>
+      <span class="demo-badge"><i></i> LOCAL · 本地</span>
+      <button id="helpOpen" class="icon-button" data-icon="help" aria-label="使用说明"></button>
+    </div>
+  </header>
+
+  <section class="page-heading" aria-labelledby="pageTitle">
+    <div class="heading-copy"><div class="heading-top"><span class="section-number">01 /</span><h1 id="pageTitle">知识元图谱工作台</h1></div><div class="heading-bottom"><span id="pageSubtitle" class="mono">KNOWLEDGE ELEMENT WORKBENCH</span><span id="pageDescription">查看知识元、关系与证据来源，沿管线回放结构涌现</span></div></div>
+    <div class="page-actions">
+      <label class="workflow-label"><span class="sr-only">选择视图层</span><select id="scopePicker" aria-label="选择视图层"><option value="all">全部范围 / ALL</option><option value="core_history">核心史论</option><option value="course">课程要求</option><option value="swiss_reference">版式参照</option><option value="system_method">系统方法</option></select></label>
+      <span id="playbackState" class="status-badge">READY</span>
+      <button id="playButton" class="button primary"><span data-icon="play"></span><span class="play-label">播放回放</span></button>
+      <button id="replayButton" class="button secondary"><span data-icon="replay"></span><span>重播</span></button>
+      <div class="popover-anchor"><button id="moreButton" class="icon-button bordered" data-icon="more" aria-label="更多操作" aria-expanded="false"></button><div id="moreMenu" class="popover" hidden><button id="fitButton"><span data-icon="fit"></span>重置视图</button><button id="exportButton"><span data-icon="download"></span>导出当前视图 JSON</button><button id="toggleDock"><span data-icon="panels"></span>折叠 / 展开监控面板</button></div></div>
+    </div>
+  </section>
+
+  <main id="mainContent" class="main-content">
+    <section id="graphPage" class="graph-page" aria-label="知识元图谱工作台">
+      <div class="workspace-layout">
+        <aside id="layersSidebar" class="layers-sidebar" aria-label="知识层与筛选">
+          <div class="sidebar-title"><h2>知识分层</h2><span class="mono">KU → DOMAIN</span></div>
+          <div id="layerStack" class="layer-stack"></div>
+          <div class="filter-group"><h3>知识元类型 <span>/ TYPE</span></h3><div id="typeFilters"></div></div>
+          <div class="filter-group"><h3>关系谓词 <span>/ PREDICATE</span></h3><div id="relFilters"></div></div>
+          <p class="sidebar-footnote">结构按 KU → Topic → Theme → Dimension → Domain 涌现；本工作台展示已落地的 KU 与关系，结构层回放为语义示意，不写死节点归属。</p>
+        </aside>
+
+        <section class="graph-workspace" aria-label="可交互的知识元散点图">
+          <div class="graph-topbar"><div id="graphMetrics" class="graph-metrics mono"></div><div class="graph-tools">
+            <button id="focusSelected" class="icon-button small" data-icon="locate" aria-label="定位选中节点"></button>
+            <span class="tool-divider"></span><button id="zoomOut" class="icon-button small" data-icon="minus" aria-label="缩小画布"></button><button id="zoomLabel" class="zoom-label mono" aria-label="恢复全图比例">100%</button><button id="zoomIn" class="icon-button small" data-icon="plus" aria-label="放大画布"></button><button id="fitAll" class="icon-button small" data-icon="fit" aria-label="适配全图 F"></button>
+            <span class="tool-divider"></span><button id="dockToggle" class="icon-button small" data-icon="panels" aria-label="折叠监控面板" aria-expanded="true"></button>
+          </div></div>
+          <div id="stage" class="graph-stage" tabindex="0" aria-label="知识元散点图。拖动空白平移，滚轮缩放，Shift 拖动框选；点击节点查看详情。">
+            <canvas id="baseCanvas" aria-hidden="true"></canvas><canvas id="signalCanvas" aria-hidden="true"></canvas><div id="nodeWorld" class="node-world"></div>
+            <div id="phaseBadge" class="phase-badge"><span id="phaseNumber" class="phase-number mono">01</span><div><div id="phaseTitle">来源登记 <small>SOURCES</small></div><p id="phaseNote">完整图谱已就绪 · 点击播放沿管线回放</p></div></div>
+            <div id="selectionRect" class="selection-rect" hidden></div><div id="tooltip" class="node-tooltip" hidden></div>
+            <div class="stage-bottom"><button id="legendButton" class="legend-toggle" aria-label="展开图例" aria-expanded="false"><span class="legend-dots"><i></i><i></i><i></i><i></i></span><span>图例 / LEGEND</span><span data-icon="chevron"></span></button><span id="stageHint" class="stage-hint">拖动平移 <span>·</span> 滚轮缩放 <span>·</span> Shift 框选</span><button id="selectionInfo" class="selection-info" hidden>查看节点详情</button></div>
+            <div id="legendPanel" class="legend-panel" hidden></div>
+          </div>
+        </section>
+
+        <aside id="inspector" class="inspector" aria-label="知识元详情" hidden></aside>
+      </div>
+
+      <section id="monitorDock" class="monitor-dock" aria-label="运行监控">
+        <article class="monitor-panel" data-panel="log"><header><h2>管线日志 <small>PIPELINE LOG</small></h2></header><div id="logBody" class="panel-body log-body"></div></article>
+        <article class="monitor-panel" data-panel="predicate"><header><h2>谓词分布 <small>PREDICATES</small></h2></header><div id="predicateBody" class="panel-body"></div></article>
+        <article class="monitor-panel" data-panel="stats"><header><h2>图谱统计 <small>GRAPH STATS</small></h2></header><div id="statsBody" class="panel-body stats-body"></div></article>
+        <article class="monitor-panel" data-panel="contract"><header><h2>数据契约 <small>DATA CONTRACT</small></h2></header><div class="panel-body contract-list"><b>来源可回溯</b>：每个知识元 <code>source_ids</code> 指向来源表。<br><b>关系无悬挂</b>：谓词端点必须在知识元表内。<br><b>状态派生</b>：<code>confidence</code> 由核验记录给出，不自动推断。<br><b>范围分层</b>：core_history / course / swiss_reference / system_method，不混同。</div></article>
+      </section>
+
+      <footer class="playback-footer"><span id="footerRun" class="footer-run mono"></span><div class="timeline-wrap"><input id="timeline" type="range" min="0" max="24" step="0.01" value="0" aria-label="回放进度，0到24秒"><div id="phaseTicks" class="phase-ticks"></div></div><span id="timeLabel" class="time-label mono">00.0 <span>/ 24.0s</span></span><select id="speedSelect" aria-label="回放速度"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><button id="footerHelp" class="shortcut-help" aria-label="回放快捷键说明"><kbd>Space</kbd> 播放 / 暂停</button></footer>
+    </section>
+
+    <section id="elementsPage" class="data-page" aria-label="知识元索引" hidden></section>
+    <section id="sourcesPage" class="data-page" aria-label="来源索引" hidden></section>
+    <section id="aboutPage" class="data-page" aria-label="系统说明" hidden></section>
+  </main>
+</div>
+
+<dialog id="searchDialog" class="search-dialog" aria-label="查找知识元、关系或来源"><form method="dialog" class="search-dialog-top"><span data-icon="search"></span><input id="searchInput" type="search" autocomplete="off" placeholder="查找知识元、关系或来源…" aria-label="搜索"><button class="key-button" aria-label="关闭搜索">ESC</button></form><div id="searchResults" class="search-results"></div><footer><span><kbd>↑</kbd><kbd>↓</kbd> 选择 <kbd>Enter</kbd> 定位</span><span>仅搜索本地数据</span></footer></dialog>
+<dialog id="helpDialog" class="help-dialog" aria-labelledby="helpTitle"><header><div><span class="eyebrow">MORRIS / QUICK GUIDE</span><h2 id="helpTitle">看见知识之间的关系。</h2></div><button class="icon-button close-dialog" data-icon="close" aria-label="关闭说明"></button></header><p>一张可探索的散点图谱，连接知识元、关系谓词与来源。默认力导向布局持续松弛；点击播放可沿「来源 → 知识元 → 关系 → 结构 → 呈现」管线回放。</p><div class="help-grid"><div><h3>探索画布</h3><p>拖动空白平移；滚轮缩放；Shift 拖动框选。单击节点查看详情，双击或 Enter 聚焦邻居。</p></div><div><h3>确定性回放</h3><p>拖动时间轴或点击阶段刻度，可到达任意时刻。手动操作暂停相机；重播从初始状态开始。</p></div></div><div class="shortcut-grid"><span>快速定位</span><kbd>Ctrl / ⌘ + K</kbd><span>播放 / 暂停</span><kbd>Space</kbd><span>适配全图</span><kbd>F</kbd><span>关闭浮层</span><kbd>Esc</kbd></div><div class="demo-notice"><strong>LOCAL · 本地数据</strong><p>图谱计数来自 Morris 仓库实际数据：来源 54 条、知识元 85 条、关系 126 条。管线回放中的阶段高亮为确定性视图，不接模型、不生成新关系。所有资源在本地，无需联网。</p></div><p class="muted small-text">系统启用「减少动态效果」时，力导向与连续信号关闭，阶段信息仍可查看。</p></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<noscript><div class="toast">此页面需要启用 JavaScript。所有资源均在本地，无需连接外部服务。</div></noscript>
+
+<script>
+/*__DATA__*/
+</script>
+<script>
+/*__JS__*/
+</script>
+</body>
+</html>
