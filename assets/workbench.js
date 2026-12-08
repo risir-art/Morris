@@ -179,7 +179,7 @@ function showTooltip(n){
 }
 
 /* ---------- physics ---------- */
-const nodeHalf=n=>({w:Math.min(132,n.label.length*11+16)/2,h:(n.deg<5?11:20)});
+const nodeHalf=n=>({w:Math.min(114,n.label.length*11+16)/2+3,h:(n.deg<5?11:20)});
 function separate(a,b){
   const A=nodeHalf(a),B=nodeHalf(b);
   const dx=b.x-a.x,dy=b.y-a.y;
