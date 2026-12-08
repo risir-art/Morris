@@ -48,15 +48,15 @@
 
 ## 在线访问（GitHub Pages）
 
-仓库已配置好 Pages 自动发布：`.github/workflows/pages.yml` 会在每次推送 `main` 后构建并部署整站（`enablement: true` 会自动开启 Pages，无需手动进 Settings）。
+整站为纯静态页面，无需构建。Pages 采用 **Deploy from a branch**：分支 `main`、目录 `/ (root)`；`.nojekyll` 保证以下划线开头的文件不被 Jekyll 过滤。
 
-推送后地址为：
+地址：
 
 - 索引页：<https://risir-art.github.io/Morris/>
 - 知识元工作台：<https://risir-art.github.io/Morris/workbench.html>
 - 动态图谱：<https://risir-art.github.io/Morris/mindmap.html>
 
-首次发布约需 1–2 分钟，可在仓库 **Actions** 标签页查看 `Deploy static site to GitHub Pages` 的运行状态。
+首次开启后约 1 分钟生效；每次推送 `main` 会自动重新发布。
 
 ## 核验
 
