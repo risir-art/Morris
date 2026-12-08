@@ -1,0 +1,1067 @@
+[
+  {
+    "id": "e01",
+    "label": "威廉·莫里斯",
+    "type": "person",
+    "definition": "英国设计思想家，工艺美术运动核心人物；本库围绕其设计思想、艺术社会主义与当代转化形成主轴。",
+    "source_ids": [
+      "p02",
+      "p10",
+      "p11",
+      "p12",
+      "p18",
+      "p19",
+      "i01"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e02",
+    "label": "工艺美术运动",
+    "type": "movement",
+    "definition": "19 世纪英国以手工艺复兴与设计改革为核心的运动，本库最主要的研究对象。",
+    "source_ids": [
+      "p01",
+      "p06",
+      "p07",
+      "p08",
+      "p09",
+      "p14",
+      "p16",
+      "i02"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e03",
+    "label": "艺术与手工艺运动",
+    "type": "movement",
+    "definition": "Arts and Crafts Movement 的英美学界称谓，与 e02 存在术语同一性与语境差异，需消歧。",
+    "source_ids": [
+      "p14",
+      "p15",
+      "p19"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e04",
+    "label": "工匠精神",
+    "type": "concept",
+    "definition": "从工艺美术运动伦理中提炼出的职业伦理命题。",
+    "source_ids": [
+      "p08"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e05",
+    "label": "装饰纹样",
+    "type": "concept",
+    "definition": "工艺美术运动中连接图案、生产与现代设计的形式语言。",
+    "source_ids": [
+      "p06",
+      "p13"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e06",
+    "label": "艺术社会主义",
+    "type": "concept",
+    "definition": "莫里斯美学思想中的社会批判维度。",
+    "source_ids": [
+      "p10"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e07",
+    "label": "设计思想",
+    "type": "concept",
+    "definition": "关于设计目的、方法与社会功能的观念集合。",
+    "source_ids": [
+      "p02",
+      "p11",
+      "p19"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e08",
+    "label": "日常生活审美",
+    "type": "concept",
+    "definition": "以莫里斯为起点的日常生活美学体系建构命题。",
+    "source_ids": [
+      "p18"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e09",
+    "label": "数智化设计",
+    "type": "concept",
+    "definition": "以数字与智能技术为条件的设计人文反思语境。",
+    "source_ids": [
+      "p19"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e10",
+    "label": "纺织纹样",
+    "type": "concept",
+    "definition": "图案设计与纺织生产的交叉对象。",
+    "source_ids": [
+      "p12",
+      "p13"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e11",
+    "label": "家用纺织品设计",
+    "type": "concept",
+    "definition": "莫里斯图案当代应用的具体场域。",
+    "source_ids": [
+      "p12"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e12",
+    "label": "平面设计",
+    "type": "concept",
+    "definition": "工艺美术运动影响延伸至现代视觉传达的领域。",
+    "source_ids": [
+      "p07"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e13",
+    "label": "产品设计",
+    "type": "concept",
+    "definition": "工艺美术运动背景下的产品设计发展议题。",
+    "source_ids": [
+      "p09"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e14",
+    "label": "艺术教育",
+    "type": "concept",
+    "definition": "工艺美术运动中艺术教育观念的变迁及课程延续。",
+    "source_ids": [
+      "p16",
+      "p17"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e15",
+    "label": "EMI 教学",
+    "type": "method",
+    "definition": "以“产业用纺织品”全英文课程为例的专业课堂教学改革方法。",
+    "source_ids": [
+      "p05"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e16",
+    "label": "课程教学改革",
+    "type": "concept",
+    "definition": "专业课程与史论课程的教学创新命题。",
+    "source_ids": [
+      "p05",
+      "p17"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e17",
+    "label": "文化延续",
+    "type": "concept",
+    "definition": "中国工艺美术史课程中的文化传承目标。",
+    "source_ids": [
+      "p17"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e18",
+    "label": "传播与影响",
+    "type": "concept",
+    "definition": "英国艺术与手工艺运动向中国传播的历史过程。",
+    "source_ids": [
+      "p15"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e19",
+    "label": "唯物辩证视角",
+    "type": "method",
+    "definition": "分析运动影响当代平面设计的辩证法框架。",
+    "source_ids": [
+      "p07"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e20",
+    "label": "传统与创新",
+    "type": "concept",
+    "definition": "纹样设计与工艺美术开发的核心张力。",
+    "source_ids": [
+      "p01",
+      "p13"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e21",
+    "label": "民族服饰工艺",
+    "type": "concept",
+    "definition": "黎族妇女服饰及工艺的个案对象。",
+    "source_ids": [
+      "p03"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e22",
+    "label": "陈之佛",
+    "type": "person",
+    "definition": "中国工艺美术教育与“美的探求”个案人物。",
+    "source_ids": [
+      "p04"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e23",
+    "label": "石行毅",
+    "type": "person",
+    "definition": "《文化创意视角下传统工艺美术开发创新路径研究》作者。",
+    "source_ids": [
+      "p01"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e24",
+    "label": "姚唯一",
+    "type": "person",
+    "definition": "莫里斯工艺美术思想研究作者之一。",
+    "source_ids": [
+      "p02"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e25",
+    "label": "刘旭光",
+    "type": "person",
+    "definition": "莫里斯工艺美术思想研究作者之一。",
+    "source_ids": [
+      "p02"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e26",
+    "label": "刘华彬",
+    "type": "person",
+    "definition": "装饰纹样应用研究作者。",
+    "source_ids": [
+      "p06"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e27",
+    "label": "雷子熠",
+    "type": "person",
+    "definition": "平面设计影响研究作者。",
+    "source_ids": [
+      "p07"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e28",
+    "label": "孙彦德",
+    "type": "person",
+    "definition": "工匠精神启示研究作者。",
+    "source_ids": [
+      "p08"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e29",
+    "label": "那苏敖日格勒",
+    "type": "person",
+    "definition": "产品设计发展研究作者。",
+    "source_ids": [
+      "p09"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e30",
+    "label": "马爽",
+    "type": "person",
+    "definition": "莫里斯艺术社会主义美学思想研究作者。",
+    "source_ids": [
+      "p10"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e31",
+    "label": "滕晓铂",
+    "type": "person",
+    "definition": "莫里斯设计思想研究作者。",
+    "source_ids": [
+      "p11"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e32",
+    "label": "郝嘉婧",
+    "type": "person",
+    "definition": "莫里斯图案在家用纺织品应用研究作者。",
+    "source_ids": [
+      "p12"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e33",
+    "label": "刘须明",
+    "type": "person",
+    "definition": "英美艺术与手工艺运动当代思考作者。",
+    "source_ids": [
+      "p14"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e34",
+    "label": "郑立君",
+    "type": "person",
+    "definition": "传播与影响研究作者。",
+    "source_ids": [
+      "p15"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e35",
+    "label": "孙晓斌",
+    "type": "person",
+    "definition": "艺术教育观变迁研究作者。",
+    "source_ids": [
+      "p16"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e36",
+    "label": "白雪花",
+    "type": "person",
+    "definition": "日常生活审美体系建构作者之一。",
+    "source_ids": [
+      "p18"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e37",
+    "label": "杨金才",
+    "type": "person",
+    "definition": "日常生活审美体系建构作者之一。",
+    "source_ids": [
+      "p18"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e38",
+    "label": "李庭晓",
+    "type": "person",
+    "definition": "EMI 课堂教学研究作者之一。",
+    "source_ids": [
+      "p05"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e39",
+    "label": "《Meister der Farbe》1909年第6卷第5期",
+    "type": "work",
+    "definition": "Europeana 图像著录中的期刊文献，含莫里斯肖像。",
+    "source_ids": [
+      "i01"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e40",
+    "label": "The Arts and Crafts Exhibition",
+    "type": "work",
+    "definition": "Europeana 图像著录中的展览文献。",
+    "source_ids": [
+      "i02"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e41",
+    "label": "魏玛德国",
+    "type": "context",
+    "definition": "《世界设计史 II》第21章，现代设计制度转型的关键语境。",
+    "source_ids": [
+      "c21"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e42",
+    "label": "苏联设计",
+    "type": "context",
+    "definition": "《世界设计史 II》第20章，社会主义语境下的设计史个案。",
+    "source_ids": [
+      "c20"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e43",
+    "label": "法国设计",
+    "type": "context",
+    "definition": "《世界设计史 II》第22章。",
+    "source_ids": [
+      "c22"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e44",
+    "label": "英国设计",
+    "type": "context",
+    "definition": "《世界设计史 II》第23章，工艺美术运动的历史语境。",
+    "source_ids": [
+      "c23"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e45",
+    "label": "美国设计",
+    "type": "context",
+    "definition": "《世界设计史 II》第28章。",
+    "source_ids": [
+      "c28"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e46",
+    "label": "斯堪的纳维亚设计",
+    "type": "context",
+    "definition": "《世界设计史 II》第26章。",
+    "source_ids": [
+      "c26"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e47",
+    "label": "日本设计",
+    "type": "context",
+    "definition": "《世界设计史 II》第36章。",
+    "source_ids": [
+      "c36"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e48",
+    "label": "中国设计",
+    "type": "context",
+    "definition": "《世界设计史 II》第35章，与传播研究形成互证。",
+    "source_ids": [
+      "c35"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e49",
+    "label": "二战时期设计",
+    "type": "context",
+    "definition": "《世界设计史 II》第37章，时段边界参照。",
+    "source_ids": [
+      "c37"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "core_history"
+  },
+  {
+    "id": "e50",
+    "label": "瑞士国际主义风格",
+    "type": "movement",
+    "definition": "以网格、无衬线字体与客观传播为核心的国际排版风格，作为系统版式参照。",
+    "source_ids": [
+      "w01",
+      "w02",
+      "w03"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "swiss_reference"
+  },
+  {
+    "id": "e51",
+    "label": "网格系统",
+    "type": "concept",
+    "definition": "瑞士风格的组织方法，本系统将字段与关系映射到可见网格。",
+    "source_ids": [
+      "w01",
+      "w02",
+      "w03",
+      "w04"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "swiss_reference"
+  },
+  {
+    "id": "e52",
+    "label": "Helvetica",
+    "type": "work",
+    "definition": "1957 年问世的瑞士无衬线字体，新字体排印的代表。",
+    "source_ids": [
+      "w01",
+      "w02",
+      "w03"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "swiss_reference"
+  },
+  {
+    "id": "e53",
+    "label": "约瑟夫·米勒-布罗克曼",
+    "type": "person",
+    "definition": "苏黎世设计师、《网格系统》作者，瑞士风格关键人物。",
+    "source_ids": [
+      "w01",
+      "w02",
+      "w03"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "swiss_reference"
+  },
+  {
+    "id": "e54",
+    "label": "阿明·霍夫曼",
+    "type": "person",
+    "definition": "巴塞尔设计学院教育家，瑞士风格教学代表。",
+    "source_ids": [
+      "w02",
+      "w03"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "swiss_reference"
+  },
+  {
+    "id": "e55",
+    "label": "埃米尔·鲁德",
+    "type": "person",
+    "definition": "巴塞尔排版教育家，《Typographie》作者。",
+    "source_ids": [
+      "w02",
+      "w03"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "swiss_reference"
+  },
+  {
+    "id": "e56",
+    "label": "马克斯·比尔",
+    "type": "person",
+    "definition": "包豪斯出身、乌尔姆设计学院首任院长，连接两代现代主义。",
+    "source_ids": [
+      "w02",
+      "w03"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "swiss_reference"
+  },
+  {
+    "id": "e57",
+    "label": "乌尔姆设计学院",
+    "type": "institution",
+    "definition": "1953 年成立，继承并改造包豪斯教育大纲。",
+    "source_ids": [
+      "w03"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "swiss_reference"
+  },
+  {
+    "id": "e58",
+    "label": "巴塞尔设计学院",
+    "type": "institution",
+    "definition": "霍夫曼与鲁德任教、形成瑞士排版教学的机构。",
+    "source_ids": [
+      "w02",
+      "w03"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "swiss_reference"
+  },
+  {
+    "id": "e59",
+    "label": "《新平面设计》杂志",
+    "type": "work",
+    "definition": "1958—1965 年三语杂志，国际传播瑞士方法。",
+    "source_ids": [
+      "w01",
+      "w02",
+      "w03"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "swiss_reference"
+  },
+  {
+    "id": "e60",
+    "label": "《网格系统》",
+    "type": "work",
+    "definition": "米勒-布罗克曼 1981 年出版的方法手册。",
+    "source_ids": [
+      "w01",
+      "w02",
+      "w03"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "swiss_reference"
+  },
+  {
+    "id": "e61",
+    "label": "包豪斯",
+    "type": "movement",
+    "definition": "现代主义设计教育源头，经比尔传入瑞士与乌尔姆。",
+    "source_ids": [
+      "w02",
+      "w03"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "swiss_reference"
+  },
+  {
+    "id": "e62",
+    "label": "物质文化研究",
+    "type": "method",
+    "definition": "课程论题一提示的设计史多元方法论之一。",
+    "source_ids": [
+      "d01"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "course"
+  },
+  {
+    "id": "e63",
+    "label": "社会史",
+    "type": "method",
+    "definition": "课程论题一提示的设计史多元方法论之一。",
+    "source_ids": [
+      "d01"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "course"
+  },
+  {
+    "id": "e64",
+    "label": "技术决定论",
+    "type": "method",
+    "definition": "课程论题一提示的设计史多元方法论之一。",
+    "source_ids": [
+      "d01"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "course"
+  },
+  {
+    "id": "e65",
+    "label": "多元方法论",
+    "type": "method",
+    "definition": "跨越“大师与名作”的设计史书写路径。",
+    "source_ids": [
+      "d01"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "course"
+  },
+  {
+    "id": "e66",
+    "label": "知识蒸馏系统",
+    "type": "method",
+    "definition": "把来源读成可追溯知识卡、以关系聚成主题的人机协同系统；本项目的建库方法底座。",
+    "source_ids": [
+      "m01",
+      "m02"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "system_method"
+  },
+  {
+    "id": "e67",
+    "label": "七步建系统",
+    "type": "method",
+    "definition": "先定分类、字段、关系、证据、工作流、发现、门禁，再写脚本与数据；后一步依赖前一步。",
+    "source_ids": [
+      "m01"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "system_method"
+  },
+  {
+    "id": "e68",
+    "label": "九层流程",
+    "type": "method",
+    "definition": "来源→转写→提炼→证据→判读→状态→关系→结构→呈现；每层有明确的人/脚本边界。",
+    "source_ids": [
+      "m01"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "system_method"
+  },
+  {
+    "id": "e69",
+    "label": "十五类知识元",
+    "type": "method",
+    "definition": "人物、家族、机构、政治主体、文明、文化、地点、建筑、作品、出版物、档案、术语、观念、事件、工序；按知识种类而非对象属性分类。",
+    "source_ids": [
+      "m01",
+      "m03"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "system_method"
+  },
+  {
+    "id": "e70",
+    "label": "准入四问",
+    "type": "method",
+    "definition": "断言问、端点问、区分问、角色问；结论为 admit / pending / reject，pending 不建卡。",
+    "source_ids": [
+      "m01"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "system_method"
+  },
+  {
+    "id": "e71",
+    "label": "元数据14项",
+    "type": "method",
+    "definition": "标题、英文名、类型、来源、创建、更新、别名、子类、状态、争议、派生证据状态、派生置信度、外部链接、所在地。",
+    "source_ids": [
+      "m01"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "system_method"
+  },
+  {
+    "id": "e72",
+    "label": "证据9列",
+    "type": "method",
+    "definition": "evidence_id 至 accessed_date 的九列证据表；原书逐字引文必填，claim_scope 五级且不越级。",
+    "source_ids": [
+      "m01"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "system_method"
+  },
+  {
+    "id": "e73",
+    "label": "状态派生",
+    "type": "method",
+    "definition": "逐陈述→字段→整卡取最低；unverified / source_backed / partially_verified / externally_verified 由证据计算而非手填。",
+    "source_ids": [
+      "m01"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "system_method"
+  },
+  {
+    "id": "e74",
+    "label": "受控谓词44",
+    "type": "method",
+    "definition": "44 个正向谓词，domain/range 强制；禁止 related_to、associated_with 等泛关联。",
+    "source_ids": [
+      "m01"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "system_method"
+  },
+  {
+    "id": "e75",
+    "label": "候选账本",
+    "type": "method",
+    "definition": "来源内、库内、图谱、外部研究与输出回写先入候选，统一 candidate→applied 等九种状态，不直接等同正式 KU。",
+    "source_ids": [
+      "m02"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "system_method"
+  },
+  {
+    "id": "e76",
+    "label": "三条工作循环",
+    "type": "method",
+    "definition": "生产、成长、治理三条循环；由对象状态触发路由，不按固定线性阶段推进。",
+    "source_ids": [
+      "m02"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "system_method"
+  },
+  {
+    "id": "e77",
+    "label": "类型化写回",
+    "type": "method",
+    "definition": "验证、来源、KU、claim、relation、theme、hierarchy 各有权威入口，不建立自动决定语义的通用 writer。",
+    "source_ids": [
+      "m02"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "system_method"
+  },
+  {
+    "id": "e78",
+    "label": "人机分工铁律",
+    "type": "method",
+    "definition": "Agent 做语义，脚本做机械；脚本不判类型、不判关系方向、不判知识结构。",
+    "source_ids": [
+      "m01",
+      "m02"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "system_method"
+  },
+  {
+    "id": "e79",
+    "label": "极光工作台",
+    "type": "method",
+    "definition": "本地演示的智能决策工作台：路由图、运行日志与统计、节点详情；案例 B 在人工审核前保持等待，不自动发布。",
+    "source_ids": [
+      "m05",
+      "w06"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "system_method"
+  },
+  {
+    "id": "e80",
+    "label": "路由图交互",
+    "type": "method",
+    "definition": "拖动画布平移、滚轮缩放、Shift 框选、单击详情、时间轴确定性回放、Ctrl/⌘K 快速定位。",
+    "source_ids": [
+      "m05"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "system_method"
+  },
+  {
+    "id": "e81",
+    "label": "风格克隆系统 SC-IMG",
+    "type": "method",
+    "definition": "从参考中提取有识别作用的视觉关系，编码为可解释规则并在新主题中可控转译；合适性先于相似性。",
+    "source_ids": [
+      "m04"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "system_method"
+  },
+  {
+    "id": "e82",
+    "label": "四证记录",
+    "type": "method",
+    "definition": "来源、AI 参与、人工决策、核验与责任四项随交付归档，缺一不可，用于可追溯与责任清晰。",
+    "source_ids": [
+      "m04"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "system_method"
+  },
+  {
+    "id": "e83",
+    "label": "五总控十三分系统",
+    "type": "method",
+    "definition": "美学定位、视觉形式、绘画表现、内容生成、视觉控制共十三模块；按任务启用而非机械填满。",
+    "source_ids": [
+      "m04"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "system_method"
+  },
+  {
+    "id": "e84",
+    "label": "五层知识发现",
+    "type": "method",
+    "definition": "KU→Topic→Theme→Dimension→Domain；攒够 20 个 KU 触发增量发现，多对多网状而非预设树。",
+    "source_ids": [
+      "m01"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "system_method"
+  },
+  {
+    "id": "e85",
+    "label": "人工核验门禁",
+    "type": "method",
+    "definition": "机械通过不等于语义成立；partial / unsupported 单独报告，不删陈述换取门禁变绿。",
+    "source_ids": [
+      "m01",
+      "d01"
+    ],
+    "confidence": "high",
+    "verification": "人工核对题名/著录与公开摘要后纳入",
+    "scope": "system_method"
+  }
+]
