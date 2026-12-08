@@ -1,0 +1,44 @@
+{
+  "sources": 54,
+  "sources_by_type": {
+    "chapter": 21,
+    "course": 1,
+    "image": 2,
+    "method-doc": 5,
+    "paper": 19,
+    "web": 6
+  },
+  "elements": 85,
+  "elements_by_type": {
+    "concept": 17,
+    "context": 9,
+    "institution": 2,
+    "method": 26,
+    "movement": 4,
+    "person": 22,
+    "work": 5
+  },
+  "relations": 126,
+  "relations_by_type": {
+    "applies": 11,
+    "belongs_to": 14,
+    "cites": 24,
+    "critiques": 4,
+    "disseminates": 3,
+    "evolves_to": 9,
+    "influences": 27,
+    "proposes": 34
+  },
+  "elements_by_scope": {
+    "core_history": 49,
+    "course": 4,
+    "swiss_reference": 12,
+    "system_method": 20
+  },
+  "sources_by_scope": {
+    "core_history": 42,
+    "course": 1,
+    "swiss_reference": 6,
+    "system_method": 5
+  }
+}
