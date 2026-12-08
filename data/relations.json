@@ -1,0 +1,758 @@
+[
+  {
+    "type": "belongs_to",
+    "source": "e02",
+    "target": "e44",
+    "evidence": "工艺美术运动发生于英国，章节 c23 提供时段语境"
+  },
+  {
+    "type": "belongs_to",
+    "source": "e03",
+    "target": "e02",
+    "evidence": "同一运动的中英文称谓差异，需实体消歧"
+  },
+  {
+    "type": "proposes",
+    "source": "e11",
+    "target": "e01",
+    "evidence": "莫里斯图案在现代家用纺织品中的应用研究"
+  },
+  {
+    "type": "proposes",
+    "source": "e06",
+    "target": "e01",
+    "evidence": "艺术社会主义美学思想研究"
+  },
+  {
+    "type": "proposes",
+    "source": "e07",
+    "target": "e01",
+    "evidence": "莫里斯设计思想研究"
+  },
+  {
+    "type": "proposes",
+    "source": "e08",
+    "target": "e01",
+    "evidence": "日常生活审美体系建构从莫里斯谈起"
+  },
+  {
+    "type": "proposes",
+    "source": "e04",
+    "target": "e02",
+    "evidence": "工艺美术运动中工匠精神的启示"
+  },
+  {
+    "type": "proposes",
+    "source": "e05",
+    "target": "e02",
+    "evidence": "装饰纹样在运动与现代设计之间"
+  },
+  {
+    "type": "proposes",
+    "source": "e13",
+    "target": "e02",
+    "evidence": "工艺美术运动背景下的产品设计发展"
+  },
+  {
+    "type": "proposes",
+    "source": "e12",
+    "target": "e02",
+    "evidence": "运动对当代平面设计发展的影响"
+  },
+  {
+    "type": "proposes",
+    "source": "e14",
+    "target": "e02",
+    "evidence": "英国工艺美术运动中艺术教育观的变迁"
+  },
+  {
+    "type": "proposes",
+    "source": "e20",
+    "target": "e01",
+    "evidence": "传统与创新命题在文化创意开发路径中"
+  },
+  {
+    "type": "proposes",
+    "source": "e21",
+    "target": "e20",
+    "evidence": "黎族服饰工艺作为传统工艺个案"
+  },
+  {
+    "type": "influences",
+    "source": "e01",
+    "target": "e04",
+    "evidence": "莫里斯思想为工匠精神提供伦理资源"
+  },
+  {
+    "type": "influences",
+    "source": "e01",
+    "target": "e05",
+    "evidence": "莫里斯图案实践影响装饰纹样研究"
+  },
+  {
+    "type": "influences",
+    "source": "e01",
+    "target": "e11",
+    "evidence": "莫里斯图案转化为家用纺织品设计"
+  },
+  {
+    "type": "influences",
+    "source": "e01",
+    "target": "e08",
+    "evidence": "莫里斯美学进入日常生活审美建构"
+  },
+  {
+    "type": "influences",
+    "source": "e02",
+    "target": "e12",
+    "evidence": "工艺美术运动影响当代平面设计"
+  },
+  {
+    "type": "influences",
+    "source": "e02",
+    "target": "e13",
+    "evidence": "工艺美术运动影响产品设计发展"
+  },
+  {
+    "type": "influences",
+    "source": "e02",
+    "target": "e14",
+    "evidence": "运动推动艺术教育观变迁"
+  },
+  {
+    "type": "influences",
+    "source": "e02",
+    "target": "e20",
+    "evidence": "运动激活传统与创新的持续张力"
+  },
+  {
+    "type": "influences",
+    "source": "e03",
+    "target": "e18",
+    "evidence": "英国运动向中国传播与影响"
+  },
+  {
+    "type": "influences",
+    "source": "e03",
+    "target": "e33",
+    "evidence": "英美运动触发当代思考"
+  },
+  {
+    "type": "influences",
+    "source": "e01",
+    "target": "e19",
+    "evidence": "以唯物辩证视角重估运动影响"
+  },
+  {
+    "type": "influences",
+    "source": "e01",
+    "target": "e09",
+    "evidence": "数智化时代对莫里斯设计思想作当代反思"
+  },
+  {
+    "type": "disseminates",
+    "source": "e03",
+    "target": "e48",
+    "evidence": "20 世纪早期向中国的传播"
+  },
+  {
+    "type": "disseminates",
+    "source": "e02",
+    "target": "e45",
+    "evidence": "英美运动影响跨大西洋语境"
+  },
+  {
+    "type": "evolves_to",
+    "source": "e02",
+    "target": "e05",
+    "evidence": "运动形式语言转化为装饰纹样研究"
+  },
+  {
+    "type": "evolves_to",
+    "source": "e05",
+    "target": "e10",
+    "evidence": "装饰纹样研究延伸至纺织纹样"
+  },
+  {
+    "type": "evolves_to",
+    "source": "e10",
+    "target": "e11",
+    "evidence": "纺织纹样转化为家用纺织品设计"
+  },
+  {
+    "type": "evolves_to",
+    "source": "e14",
+    "target": "e16",
+    "evidence": "艺术教育观变迁进入课程教学改革"
+  },
+  {
+    "type": "evolves_to",
+    "source": "e16",
+    "target": "e17",
+    "evidence": "课程改革承接文化延续目标"
+  },
+  {
+    "type": "evolves_to",
+    "source": "e15",
+    "target": "e16",
+    "evidence": "EMI 教学属于专业课堂教学改革"
+  },
+  {
+    "type": "evolves_to",
+    "source": "e19",
+    "target": "e12",
+    "evidence": "辩证视角转化为平面设计分析方法"
+  },
+  {
+    "type": "critiques",
+    "source": "e19",
+    "target": "e02",
+    "evidence": "对运动影响进行辩证分析而非单纯礼赞"
+  },
+  {
+    "type": "critiques",
+    "source": "e09",
+    "target": "e01",
+    "evidence": "数智化语境对莫里斯思想作当代反思"
+  },
+  {
+    "type": "cites",
+    "source": "e23",
+    "target": "e20",
+    "evidence": "作者石行毅讨论传统工艺美术创新路径"
+  },
+  {
+    "type": "cites",
+    "source": "e24",
+    "target": "e02",
+    "evidence": "姚唯一等研究莫里斯工艺美术思想"
+  },
+  {
+    "type": "cites",
+    "source": "e25",
+    "target": "e02",
+    "evidence": "刘旭光等研究莫里斯工艺美术思想"
+  },
+  {
+    "type": "cites",
+    "source": "e26",
+    "target": "e05",
+    "evidence": "刘华彬研究装饰纹样应用"
+  },
+  {
+    "type": "cites",
+    "source": "e27",
+    "target": "e12",
+    "evidence": "雷子熠研究平面设计影响"
+  },
+  {
+    "type": "cites",
+    "source": "e28",
+    "target": "e04",
+    "evidence": "孙彦德研究工匠精神"
+  },
+  {
+    "type": "cites",
+    "source": "e29",
+    "target": "e13",
+    "evidence": "那苏敖日格勒研究产品设计"
+  },
+  {
+    "type": "cites",
+    "source": "e30",
+    "target": "e06",
+    "evidence": "马爽研究艺术社会主义"
+  },
+  {
+    "type": "cites",
+    "source": "e31",
+    "target": "e07",
+    "evidence": "滕晓铂研究莫里斯设计思想"
+  },
+  {
+    "type": "cites",
+    "source": "e32",
+    "target": "e11",
+    "evidence": "郝嘉婧研究莫里斯图案应用"
+  },
+  {
+    "type": "cites",
+    "source": "e33",
+    "target": "e03",
+    "evidence": "刘须明讨论英美运动当代思考"
+  },
+  {
+    "type": "cites",
+    "source": "e34",
+    "target": "e18",
+    "evidence": "郑立君研究传播与影响"
+  },
+  {
+    "type": "cites",
+    "source": "e35",
+    "target": "e14",
+    "evidence": "孙晓斌研究艺术教育观变迁"
+  },
+  {
+    "type": "cites",
+    "source": "e36",
+    "target": "e08",
+    "evidence": "白雪花参与日常生活审美研究"
+  },
+  {
+    "type": "cites",
+    "source": "e37",
+    "target": "e08",
+    "evidence": "杨金才参与日常生活审美研究"
+  },
+  {
+    "type": "cites",
+    "source": "e38",
+    "target": "e15",
+    "evidence": "李庭晓等研究 EMI 教学"
+  },
+  {
+    "type": "cites",
+    "source": "e22",
+    "target": "e14",
+    "evidence": "陈之佛个案连接工艺美术教育"
+  },
+  {
+    "type": "cites",
+    "source": "e39",
+    "target": "e01",
+    "evidence": "Europeana 图像含莫里斯肖像"
+  },
+  {
+    "type": "cites",
+    "source": "e40",
+    "target": "e02",
+    "evidence": "The Arts and Crafts Exhibition 图像著录"
+  },
+  {
+    "type": "influences",
+    "source": "e41",
+    "target": "e57",
+    "evidence": "魏玛德国的现代主义教育语境影响乌尔姆模式"
+  },
+  {
+    "type": "influences",
+    "source": "e44",
+    "target": "e02",
+    "evidence": "英国设计语境孕育工艺美术运动"
+  },
+  {
+    "type": "influences",
+    "source": "e49",
+    "target": "e50",
+    "evidence": "战后语境促成国际主义风格的制度化传播"
+  },
+  {
+    "type": "cites",
+    "source": "e34",
+    "target": "e48",
+    "evidence": "传播研究与《世界设计史 II》中国章节互证"
+  },
+  {
+    "type": "influences",
+    "source": "e61",
+    "target": "e56",
+    "evidence": "包豪斯教育经马克斯·比尔传入瑞士"
+  },
+  {
+    "type": "influences",
+    "source": "e56",
+    "target": "e57",
+    "evidence": "比尔参与创办并主持乌尔姆设计学院"
+  },
+  {
+    "type": "belongs_to",
+    "source": "e57",
+    "target": "e50",
+    "evidence": "乌尔姆是战后国际主义设计教育的重要节点"
+  },
+  {
+    "type": "belongs_to",
+    "source": "e58",
+    "target": "e50",
+    "evidence": "巴塞尔设计学院是瑞士风格教学中心"
+  },
+  {
+    "type": "proposes",
+    "source": "e51",
+    "target": "e50",
+    "evidence": "网格系统是瑞士风格的核心方法"
+  },
+  {
+    "type": "proposes",
+    "source": "e52",
+    "target": "e50",
+    "evidence": "Helvetica 是国际排版风格的代表字体"
+  },
+  {
+    "type": "proposes",
+    "source": "e60",
+    "target": "e53",
+    "evidence": "米勒-布罗克曼著《网格系统》"
+  },
+  {
+    "type": "proposes",
+    "source": "e59",
+    "target": "e53",
+    "evidence": "米勒-布罗克曼参与创办《新平面设计》"
+  },
+  {
+    "type": "proposes",
+    "source": "e14",
+    "target": "e55",
+    "evidence": "鲁德系统化学徒制排版教学"
+  },
+  {
+    "type": "proposes",
+    "source": "e14",
+    "target": "e54",
+    "evidence": "霍夫曼建立巴塞尔形式与排版课程"
+  },
+  {
+    "type": "cites",
+    "source": "e53",
+    "target": "e51",
+    "evidence": "瑞士风格代表人物与网格方法"
+  },
+  {
+    "type": "cites",
+    "source": "e54",
+    "target": "e58",
+    "evidence": "霍夫曼执教巴塞尔"
+  },
+  {
+    "type": "cites",
+    "source": "e55",
+    "target": "e58",
+    "evidence": "鲁德执教巴塞尔"
+  },
+  {
+    "type": "influences",
+    "source": "e60",
+    "target": "e51",
+    "evidence": "《网格系统》手册使网格方法可复制、可教学"
+  },
+  {
+    "type": "cites",
+    "source": "e54",
+    "target": "e59",
+    "evidence": "巴塞尔教学与《新平面设计》共同构成传播网络"
+  },
+  {
+    "type": "disseminates",
+    "source": "e59",
+    "target": "e45",
+    "evidence": "《新平面设计》推动方法向美国传播"
+  },
+  {
+    "type": "evolves_to",
+    "source": "e61",
+    "target": "e57",
+    "evidence": "包豪斯教育大纲经乌尔姆转化"
+  },
+  {
+    "type": "evolves_to",
+    "source": "e50",
+    "target": "e51",
+    "evidence": "国际主义风格沉淀为网格方法"
+  },
+  {
+    "type": "critiques",
+    "source": "e50",
+    "target": "e65",
+    "evidence": "以多元方法论反思单一风格叙事"
+  },
+  {
+    "type": "proposes",
+    "source": "e65",
+    "target": "e62",
+    "evidence": "物质文化研究是多元方法论路径"
+  },
+  {
+    "type": "proposes",
+    "source": "e65",
+    "target": "e63",
+    "evidence": "社会史是多元方法论路径"
+  },
+  {
+    "type": "proposes",
+    "source": "e65",
+    "target": "e64",
+    "evidence": "技术决定论是多元方法论路径"
+  },
+  {
+    "type": "influences",
+    "source": "e65",
+    "target": "e02",
+    "evidence": "多元方法论重新解释工艺美术运动"
+  },
+  {
+    "type": "influences",
+    "source": "e65",
+    "target": "e50",
+    "evidence": "多元方法论重新解释国际主义风格"
+  },
+  {
+    "type": "applies",
+    "source": "e51",
+    "target": "e16",
+    "evidence": "本系统将 12 列网格与三色体系用于知识呈现与教学展示"
+  },
+  {
+    "type": "applies",
+    "source": "e65",
+    "target": "e01",
+    "evidence": "以莫里斯研究为多元方法论个案"
+  },
+  {
+    "type": "applies",
+    "source": "e62",
+    "target": "e21",
+    "evidence": "物质文化路径观照黎族服饰工艺"
+  },
+  {
+    "type": "applies",
+    "source": "e63",
+    "target": "e18",
+    "evidence": "社会史路径观照传播与影响"
+  },
+  {
+    "type": "applies",
+    "source": "e64",
+    "target": "e09",
+    "evidence": "技术语境路径观照数智化设计"
+  },
+  {
+    "type": "belongs_to",
+    "source": "e10",
+    "target": "e20",
+    "evidence": "纺织纹样属于传统与创新议题"
+  },
+  {
+    "type": "proposes",
+    "source": "e66",
+    "target": "e67",
+    "evidence": "手册给出七步搭建的依赖顺序"
+  },
+  {
+    "type": "proposes",
+    "source": "e66",
+    "target": "e68",
+    "evidence": "九层流程把来源到呈现分段"
+  },
+  {
+    "type": "proposes",
+    "source": "e66",
+    "target": "e69",
+    "evidence": "15 类知识元是系统的分类契约"
+  },
+  {
+    "type": "proposes",
+    "source": "e66",
+    "target": "e71",
+    "evidence": "元数据 14 项是字段契约"
+  },
+  {
+    "type": "proposes",
+    "source": "e66",
+    "target": "e72",
+    "evidence": "证据 9 列是证据契约"
+  },
+  {
+    "type": "proposes",
+    "source": "e66",
+    "target": "e74",
+    "evidence": "44 谓词是关系契约"
+  },
+  {
+    "type": "proposes",
+    "source": "e66",
+    "target": "e78",
+    "evidence": "人机分工是系统铁律"
+  },
+  {
+    "type": "proposes",
+    "source": "e66",
+    "target": "e84",
+    "evidence": "结构从知识元涌现"
+  },
+  {
+    "type": "proposes",
+    "source": "e66",
+    "target": "e85",
+    "evidence": "质量门禁约束放行"
+  },
+  {
+    "type": "belongs_to",
+    "source": "e67",
+    "target": "e66",
+    "evidence": "七步搭建属于蒸馏系统建设过程"
+  },
+  {
+    "type": "belongs_to",
+    "source": "e68",
+    "target": "e66",
+    "evidence": "九层流程属于蒸馏系统执行框架"
+  },
+  {
+    "type": "belongs_to",
+    "source": "e69",
+    "target": "e66",
+    "evidence": "15 类属于蒸馏系统分类层"
+  },
+  {
+    "type": "belongs_to",
+    "source": "e71",
+    "target": "e66",
+    "evidence": "元数据 14 项属于字段层"
+  },
+  {
+    "type": "belongs_to",
+    "source": "e72",
+    "target": "e66",
+    "evidence": "证据 9 列属于证据层"
+  },
+  {
+    "type": "belongs_to",
+    "source": "e74",
+    "target": "e66",
+    "evidence": "受控谓词属于关系层"
+  },
+  {
+    "type": "belongs_to",
+    "source": "e78",
+    "target": "e66",
+    "evidence": "人机分工属于系统总原则"
+  },
+  {
+    "type": "belongs_to",
+    "source": "e84",
+    "target": "e66",
+    "evidence": "五层发现属于系统结构层"
+  },
+  {
+    "type": "belongs_to",
+    "source": "e85",
+    "target": "e66",
+    "evidence": "人工核验门禁属于质量层"
+  },
+  {
+    "type": "applies",
+    "source": "e70",
+    "target": "e69",
+    "evidence": "准入四问用于 15 类知识元建卡前判定"
+  },
+  {
+    "type": "applies",
+    "source": "e71",
+    "target": "e70",
+    "evidence": "元数据 14 项为空卡提供著录字段"
+  },
+  {
+    "type": "influences",
+    "source": "e72",
+    "target": "e73",
+    "evidence": "证据 9 列与 claim_scope 支撑状态派生"
+  },
+  {
+    "type": "influences",
+    "source": "e67",
+    "target": "e76",
+    "evidence": "七步中的工作流一步对应路由契约"
+  },
+  {
+    "type": "proposes",
+    "source": "e76",
+    "target": "e75",
+    "evidence": "三条循环把输入汇入候选账本"
+  },
+  {
+    "type": "proposes",
+    "source": "e76",
+    "target": "e77",
+    "evidence": "路由终点是类型化写回入口"
+  },
+  {
+    "type": "influences",
+    "source": "e75",
+    "target": "e77",
+    "evidence": "候选经证据与判读后由写回入口落地"
+  },
+  {
+    "type": "influences",
+    "source": "e78",
+    "target": "e85",
+    "evidence": "语义与机械分工落到人工核验门禁"
+  },
+  {
+    "type": "proposes",
+    "source": "e79",
+    "target": "e80",
+    "evidence": "极光工作台提供可探索路由图与回放"
+  },
+  {
+    "type": "influences",
+    "source": "e79",
+    "target": "e85",
+    "evidence": "案例 B 在人工审核前保持等待，体现发布门禁"
+  },
+  {
+    "type": "proposes",
+    "source": "e81",
+    "target": "e82",
+    "evidence": "风格克隆以四证记录保证可追溯"
+  },
+  {
+    "type": "proposes",
+    "source": "e81",
+    "target": "e83",
+    "evidence": "风格分析按五总控十三分系统组织"
+  },
+  {
+    "type": "influences",
+    "source": "e81",
+    "target": "e85",
+    "evidence": "合适性先于相似性，验收不能由单一相似度替代"
+  },
+  {
+    "type": "applies",
+    "source": "e82",
+    "target": "e85",
+    "evidence": "四证用于核验与责任归属"
+  },
+  {
+    "type": "applies",
+    "source": "e84",
+    "target": "e69",
+    "evidence": "五层发现以知识元为起点"
+  },
+  {
+    "type": "applies",
+    "source": "e85",
+    "target": "e65",
+    "evidence": "门禁约束多元方法论解释的准入"
+  },
+  {
+    "type": "influences",
+    "source": "e51",
+    "target": "e80",
+    "evidence": "网格化的节点—关系呈现影响工作台式图谱"
+  },
+  {
+    "type": "critiques",
+    "source": "e65",
+    "target": "e66",
+    "evidence": "多元方法论防止系统方法越界替代史论判断"
+  },
+  {
+    "type": "applies",
+    "source": "e81",
+    "target": "e16",
+    "evidence": "风格克隆的四证与六环节用于过程化教学评价"
+  }
+]
