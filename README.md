@@ -45,6 +45,19 @@
 
 窗口宽度小于 900px 时左侧栏收起、详情变为覆盖层，导航折到第二行；工作台仍可完整操作。
 
+
+## 在线访问（GitHub Pages）
+
+仓库已配置好 Pages 自动发布：`.github/workflows/pages.yml` 会在每次推送 `main` 后构建并部署整站（`enablement: true` 会自动开启 Pages，无需手动进 Settings）。
+
+推送后地址为：
+
+- 索引页：<https://risir-art.github.io/Morris/>
+- 知识元工作台：<https://risir-art.github.io/Morris/workbench.html>
+- 动态图谱：<https://risir-art.github.io/Morris/mindmap.html>
+
+首次发布约需 1–2 分钟，可在仓库 **Actions** 标签页查看 `Deploy static site to GitHub Pages` 的运行状态。
+
 ## 核验
 
 ```bash
